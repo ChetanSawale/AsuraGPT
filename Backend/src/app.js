@@ -18,6 +18,8 @@ const allowedOrigins = [
   "http://localhost:5174",
   "http://localhost:3000",
   "https://asuragpt-2.onrender.com",
+  "https://asuragpt.cv",
+  "https://www.asuragpt.cv",
   process.env.CLIENT_URL
 ].filter(Boolean);
 

@@ -13,12 +13,23 @@ const userSchema = new mongoose.Schema({
         },
         lastname: {
             type: String,
-            required: true
+            default: ""
         }
     },
     password: {
         type: String    
-    }    
+    },
+    // Set for accounts created/linked via Sign in with Google.
+    // Google users have no password; googleId is Google's stable user id ("sub").
+    googleId: {
+        type: String,
+        unique: true,
+        sparse: true
+    },
+    avatar: {
+        type: String,
+        default: ""
+    }
 },
     {
         timestamps: true

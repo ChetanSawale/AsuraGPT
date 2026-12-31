@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import API from "../services/api";
+import GoogleSignInButton from "../components/GoogleSignInButton";
 
 const ArrowUpRight = (props) => (
   <svg {...props} width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -62,9 +63,7 @@ export default function Register() {
       {/* Top Header Link */}
       <div className="absolute top-8 left-8">
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-5 h-5 rounded bg-zinc-100 flex items-center justify-center text-[#09090b] font-mono text-xs font-bold transition-transform group-hover:rotate-6">
-            A
-          </div>
+          <img src="/logo.svg" alt="AsuraGPT logo" className="w-6 h-6 rounded-md transition-transform group-hover:rotate-6" />
           <span className="font-semibold tracking-tight text-sm text-zinc-200 group-hover:text-white transition-colors">
             Asura<span className="text-zinc-400 font-normal">GPT</span>
           </span>
@@ -176,6 +175,14 @@ export default function Register() {
             {!isLoading && <ArrowUpRight className="w-4 h-4 opacity-70" />}
           </button>
         </form>
+
+        <div className="flex items-center gap-3">
+          <div className="h-px flex-1 bg-zinc-800" />
+          <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">or</span>
+          <div className="h-px flex-1 bg-zinc-800" />
+        </div>
+
+        <GoogleSignInButton onError={setError} />
 
         <p className="text-center text-xs text-zinc-500">
           Already have an account?{" "}

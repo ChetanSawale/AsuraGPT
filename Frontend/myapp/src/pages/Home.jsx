@@ -97,9 +97,7 @@ const Sidebar = ({ isOpen, chatHistory, activeChatId, setActiveChatId, handleNew
   <aside className={`bg-[#09090b] border-r border-zinc-800/60 flex flex-col transition-all duration-300 ${isOpen ? "w-64" : "w-0"} overflow-hidden shrink-0`}>
     <div className="flex items-center justify-between p-4 border-b border-zinc-800/60 shrink-0">
       <Link to="/" className="flex items-center gap-2 group">
-        <div className="w-4 h-4 rounded bg-zinc-100 flex items-center justify-center text-[#09090b] font-mono text-[10px] font-bold">
-          A
-        </div>
+        <img src="/logo.svg" alt="AsuraGPT logo" className="w-5 h-5 rounded" />
         <span className="font-semibold text-xs tracking-tight text-zinc-200">AsuraGPT</span>
       </Link>
       <button

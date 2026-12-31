@@ -28,9 +28,7 @@ export default function Landing() {
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#09090b]/80 backdrop-blur-md border-b border-zinc-800/40">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-5 h-5 rounded bg-zinc-100 flex items-center justify-center text-[#09090b] font-mono text-xs font-bold transition-transform group-hover:rotate-6">
-              A
-            </div>
+            <img src="/logo.svg" alt="AsuraGPT logo" className="w-6 h-6 rounded-md transition-transform group-hover:rotate-6" />
             <span className="font-semibold tracking-tight text-sm text-zinc-200 group-hover:text-white transition-colors">
               Asura<span className="text-zinc-400 font-normal">GPT</span>
             </span>

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../services/api";
 
@@ -13,6 +13,7 @@ import API from "../services/api";
 export default function GoogleSignInButton({ onError }) {
   const navigate = useNavigate();
   const buttonRef = useRef(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
   useEffect(() => {
@@ -65,12 +66,23 @@ export default function GoogleSignInButton({ onError }) {
     script.async = true;
     script.defer = true;
     script.onload = renderButton;
-    script.onerror = () =>
-      onError?.("Could not load Google sign-in. Check your connection.");
+    // If Google's script can't load (offline, blocked), hide the button and
+    // divider quietly instead of showing an error on page load. Email login
+    // still works.
+    script.onerror = () => setLoadFailed(true);
     document.head.appendChild(script);
   }, [clientId, navigate, onError]);
 
-  if (!clientId) return null;
+  if (!clientId || loadFailed) return null;
 
-  return <div ref={buttonRef} className="w-full flex justify-center" />;
+  return (
+    <>
+      <div className="flex items-center gap-3">
+        <div className="h-px flex-1 bg-zinc-800" />
+        <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">or</span>
+        <div className="h-px flex-1 bg-zinc-800" />
+      </div>
+      <div ref={buttonRef} className="w-full flex justify-center" />
+    </>
+  );
 }

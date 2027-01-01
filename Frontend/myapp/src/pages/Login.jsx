@@ -113,11 +113,6 @@ export default function Login() {
           </button>
         </form>
 
-        <div className="flex items-center gap-3">
-          <div className="h-px flex-1 bg-zinc-800" />
-          <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">or</span>
-          <div className="h-px flex-1 bg-zinc-800" />
-        </div>
 
         <GoogleSignInButton onError={setError} />
 
